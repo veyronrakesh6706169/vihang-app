@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vihang Video Editor for Android</title>
+<meta name="description" content="Vihang is a free Android video editor that listens. Say what you want in Hindi or English. Desi effects, offline captions, music and audio tools.">
+<meta name="theme-color" content="#07090C">
+<meta property="og:title" content="Vihang Video Editor">
+<meta property="og:description" content="Say it, and the edit is done. A free Android video editor that understands Hindi and English.">
+<meta property="og:image" content="https://veyronrakesh6706169.github.io/vihang-app/logo.png">
+<link rel="icon" href="logo.png">
+<style>
+:root {
+  --bg: #07090C;
+  --panel: #0C1015;
+  --line: #1D2630;
+  --text: #EEF2F6;
+  --soft: #A9B5C1;
+  --teal: #5EC4C8;
+  --saffron: #FF9933;
+  --gold: #FFC93C;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 Roboto, "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: var(--teal); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(40px, 11vw, 72px); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(28px, 7vw, 42px); font-weight: 800; letter-spacing: -0.01em; }
+p { max-width: 34em; }
+
+header { display: flex; align-items: center; gap: 10px; padding: 18px 0; }
+header img { width: 38px; height: 38px; }
+header b { font-size: 20px; }
+header a { margin-left: auto; padding: 10px 0; }
+
+.hero { display: grid; gap: 36px; padding: 28px 0 64px; }
+.hero p { color: var(--soft); font-size: 19px; margin: 18px 0 26px; }
+.btn {
+  display: inline-block;
+  background: var(--teal);
+  color: #05100F;
+  font-weight: 700;
+  font-size: 19px;
+  text-decoration: none;
+  padding: 16px 30px;
+  border-radius: 16px;
+}
+.btn:active { transform: translateY(1px); }
+.facts { color: var(--soft); font-size: 15px; margin-top: 14px; }
+
+.talk {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1.5px solid var(--teal);
+  background: #141B23;
+  border-radius: 28px;
+  padding: 12px 22px;
+  min-height: 66px;
+  margin: 26px 0 0;
+  max-width: 420px;
+}
+.wave { display: flex; align-items: center; gap: 4px; height: 26px; flex: none; }
+.wave i { width: 4px; height: 100%; border-radius: 3px; background: var(--teal); transform: scaleY(.35); animation: wave 1.1s ease-in-out infinite; }
+.wave i:nth-child(2) { animation-delay: .15s; }
+.wave i:nth-child(3) { animation-delay: .3s; }
+.wave i:nth-child(4) { animation-delay: .45s; }
+.wave i:nth-child(5) { animation-delay: .6s; }
+@keyframes wave { 50% { transform: scaleY(1); } }
+.talk div { line-height: 1.35; }
+.talk small { color: var(--soft); font-size: 14px; display: block; }
+
+.shot { border-radius: 26px; border: 1px solid var(--line); width: 100%; max-width: 330px; margin: 0 auto; }
+
+.part { display: grid; gap: 28px; padding: 56px 0; border-top: 1px solid var(--line); }
+.part p { color: var(--soft); margin-top: 14px; }
+.part ul { list-style: none; padding: 0; margin-top: 20px; }
+.part li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.part li:last-child { border-bottom: 0; }
+.part li span { color: var(--soft); display: block; font-size: 15px; }
+.desi { background: var(--saffron); color: #1A0E00; font-size: 13px; font-weight: 700; border-radius: 8px; padding: 2px 8px; vertical-align: 3px; }
+
+.install { padding: 56px 0; border-top: 1px solid var(--line); }
+.install ol { padding: 0; list-style: none; counter-reset: s; margin-top: 24px; display: grid; gap: 12px; }
+.install li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px 18px 62px; position: relative; }
+.install li::before { content: counter(s); position: absolute; left: 20px; top: 15px; font-size: 24px; font-weight: 800; color: var(--gold); }
+.install li span { display: block; color: var(--soft); font-size: 16px; }
+.old { color: var(--soft); margin-top: 20px; font-size: 15px; }
+
+.ask { padding: 56px 0; border-top: 1px solid var(--line); }
+details { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 18px 0; font-weight: 600; }
+details p { color: var(--soft); padding-bottom: 18px; }
+
+.last { padding: 56px 0 64px; border-top: 1px solid var(--line); }
+.last .btn { margin-top: 22px; }
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; padding: 24px 0 40px; }
+footer a { display: inline-block; padding: 8px 18px 8px 0; overflow-wrap: anywhere; }
+
+@media (min-width: 800px) {
+  .hero, .part { grid-template-columns: 1.25fr 1fr; align-items: center; gap: 64px; }
+  .part.flip .shot { order: -1; }
+  .install ol { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wave i { animation: none; transform: scaleY(.7); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img src="logo.png" alt="" width="38" height="38">
+  <b>Vihang</b>
+  <a href="#install">How to install</a>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <h1>Say it. Vihang edits it.</h1>
+    <p>A free video editor for Android that listens to you in Hindi and English, right on your phone.</p>
+    <a class="btn" href="https://github.com/veyronrakesh6706169/vihang-app/releases/latest/download/Vihang.apk">Download for Android</a>
+    <div class="facts">Free, with no ads and no watermark. Android 7 or newer.</div>
+    <div class="talk">
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div><span id="said" lang="hi">“ग्लो इफेक्ट लगाओ”</span><small id="did">Glow effect added</small></div>
+    </div>
+  </div>
+  <img class="shot" src="shot-voice.jpg" width="720" height="1407" alt="Vihang editor with the Listening bar over the video">
+</section>
+
+<section class="part flip">
+  <div>
+    <h2>280+ effects, many of them desi <span class="desi">DESI</span></h2>
+    <p>Diwali Sparkle, Navratri Lights, Tiranga Wave and Bollywood Flash sit next to glow, glitch, rain and zoom. Tap one to see it on your own video.</p>
+  </div>
+  <img class="shot" src="shot-effects.jpg" width="720" height="1412" loading="lazy" alt="Effects panel with Diwali Sparkle, Bollywood Flash and more">
+</section>
+
+<section class="part">
+  <div>
+    <h2>Everything on one timeline</h2>
+    <ul>
+      <li>Captions<span>Turns speech into captions in Hindi or English, without internet.</span></li>
+      <li>Layers<span>Text, stickers, photos and videos over your main clip.</span></li>
+      <li>3D Camera and keyframes<span>Move around your layers and animate them.</span></li>
+      <li>Masks, filters and color<span>Fix the light, change the mood, hide a part.</span></li>
+    </ul>
+  </div>
+  <img class="shot" src="shot-editor.jpg" width="720" height="1396" loading="lazy" alt="Vihang editor with preview, tools and timeline">
+</section>
+
+<section class="part flip">
+  <div>
+    <h2>Fix the sound too</h2>
+    <p>Trim, fade, change the pitch, add reverb or reduce noise. Vihang can also mark the beats of a song, so your cuts land on them.</p>
+  </div>
+  <img class="shot" src="shot-audio.jpg" width="720" height="1420" loading="lazy" alt="Audio Edit screen with waveform and sound tools">
+</section>
+
+<section class="install" id="install">
+  <h2>How to install</h2>
+  <ol>
+    <li>Tap Download. If Chrome shows a warning, tap Download anyway.<span lang="hi">Download दबाइए। Chrome चेतावनी दिखाए तो Download anyway दबाइए।</span></li>
+    <li>Open the downloaded file, Vihang.apk.<span lang="hi">Download हुई Vihang.apk file खोलिए।</span></li>
+    <li>If your phone asks, allow Chrome to install apps, then go back.<span lang="hi">Phone पूछे तो Chrome को app install करने की इजाज़त दीजिए, फिर वापस आइए।</span></li>
+    <li>Tap Install, then Open.<span lang="hi">Install दबाइए, फिर Open।</span></li>
+  </ol>
+  <p class="old">Your phone says the app is not compatible? Use the <a href="https://github.com/veyronrakesh6706169/vihang-app/releases/latest/download/Vihang-32bit.apk">version for older phones</a>.</p>
+</section>
+
+<section class="ask">
+  <h2>Questions</h2>
+  <details>
+    <summary>Why does my phone show a warning?</summary>
+    <p>Android shows it for every app that comes from outside the Play Store. Download Vihang only from this page.</p>
+  </details>
+  <details>
+    <summary>Do my videos leave my phone?</summary>
+    <p>No. Editing happens on your phone, and Vihang does not upload your videos. The <a href="privacy.html">privacy policy</a> explains each permission.</p>
+  </details>
+  <details>
+    <summary>Does Vihang always listen?</summary>
+    <p>No. It listens inside the editor after you tap the microphone or turn on “Hello Vihang”. You can turn that off at any time.</p>
+  </details>
+  <details>
+    <summary>Do I need internet?</summary>
+    <p>Only to browse and download songs from the music library. Editing, captions and voice commands work offline.</p>
+  </details>
+</section>
+
+<section class="last">
+  <h2>Make your next video with Vihang</h2>
+  <a class="btn" href="https://github.com/veyronrakesh6706169/vihang-app/releases/latest/download/Vihang.apk">Download for Android</a>
+</section>
+</main>
+
+<footer>
+  <a href="privacy.html">Privacy policy</a>
+  <a href="mailto:rocky6706169@gmail.com">rocky6706169@gmail.com</a>
+  <div>© 2026 Vihang</div>
+</footer>
+</div>
+
+<script>
+(function () {
+  var lines = [
+    ["“ग्लो इफेक्ट लगाओ”", "Glow effect added", "hi"],
+    ["“Add 3D camera”", "3D Camera is ready", "en"],
+    ["“गोल मास्क लगाओ”", "Circle mask added", "hi"],
+    ["“Select all layers”", "All layers selected", "en"]
+  ];
+  var said = document.getElementById("said");
+  var did = document.getElementById("did");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var i = 0;
+  setInterval(function () {
+    i = (i + 1) % lines.length;
+    said.textContent = lines[i][0];
+    said.lang = lines[i][2];
+    did.textContent = "Listening...";
+    setTimeout(function () { did.textContent = lines[i][1]; }, 900);
+  }, 3400);
+})();
+</script>
+</body>
+</html>
