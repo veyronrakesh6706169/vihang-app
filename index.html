@@ -45,15 +45,17 @@ header a { margin-left: auto; padding: 10px 0; }
 
 .hero { display: grid; gap: 36px; padding: 28px 0 64px; }
 .hero p { color: var(--soft); font-size: 19px; margin: 18px 0 26px; }
-.soon {
+.btn {
   display: inline-block;
-  border: 2px solid var(--accent);
-  color: var(--accent);
+  background: var(--accent);
+  color: #120A24;
   font-weight: 700;
   font-size: 19px;
-  padding: 14px 26px;
+  text-decoration: none;
+  padding: 16px 30px;
   border-radius: 16px;
 }
+.btn:active { transform: translateY(1px); }
 .facts { color: var(--soft); font-size: 15px; margin-top: 14px; }
 .facts a { display: inline-block; padding: 8px 14px 8px 0; }
 
@@ -90,11 +92,14 @@ header a { margin-left: auto; padding: 10px 0; }
 .desi { background: var(--saffron); color: #1A0E00; font-size: 13px; font-weight: 700; border-radius: 8px; padding: 2px 8px; vertical-align: 3px; }
 
 .install { padding: 56px 0; border-top: 1px solid var(--line); }
-.install > p { color: var(--soft); margin-top: 14px; }
 .install ol { padding: 0; list-style: none; counter-reset: s; margin-top: 24px; display: grid; gap: 12px; }
 .install li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px 18px 62px; position: relative; }
 .install li::before { content: counter(s); position: absolute; left: 20px; top: 15px; font-size: 24px; font-weight: 800; color: var(--gold); }
 .install li span { display: block; color: var(--soft); font-size: 16px; }
+
+.other { display: block; max-width: 420px; margin-top: 18px; padding: 14px 18px; border: 1.5px solid var(--gold); border-radius: 16px; color: var(--text); text-decoration: none; line-height: 1.4; }
+.other b { display: block; color: var(--gold); }
+.other span { display: block; color: var(--soft); font-size: 15px; }
 
 .ask { padding: 56px 0; border-top: 1px solid var(--line); }
 details { border-bottom: 1px solid var(--line); }
@@ -102,7 +107,7 @@ summary { cursor: pointer; padding: 18px 0; font-weight: 600; }
 details p { color: var(--soft); padding-bottom: 18px; }
 
 .last { padding: 56px 0 64px; border-top: 1px solid var(--line); }
-.last .soon { margin-top: 22px; }
+.last .btn { margin-top: 22px; }
 footer { border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; padding: 24px 0 40px; }
 footer a { display: inline-block; padding: 8px 18px 8px 0; overflow-wrap: anywhere; }
 
@@ -131,9 +136,11 @@ footer a { display: inline-block; padding: 8px 18px 8px 0; overflow-wrap: anywhe
   <div>
     <h1>Say it. Vihang edits it.</h1>
     <p>A free video editor for Android that listens to you in Hindi and English, right on your phone.</p>
-    <div class="soon">Launching 31 December</div>
+    <a class="btn" href="https://github.com/veyronrakesh6706169/vihang-app/releases/latest/download/Vihang.apk">Download for Android</a>
     <div class="facts">Free, with no ads and no watermark. Android 7 or newer.</div>
-    <div class="facts">Follow us for the launch:<br><a href="https://www.instagram.com/vihangvideoeditor/">Instagram</a><a href="https://www.youtube.com/@VihangVideoEditor">YouTube</a></div>
+    <div class="facts">Beta is open now. Full launch on 31 December.</div>
+    <a class="other" href="https://github.com/veyronrakesh6706169/vihang-app/releases/latest/download/Vihang-32bit.apk"><b>“App isn’t compatible”? Get this version</b><span lang="hi">Install नहीं हो रहा? यह version लीजिए (32-bit phone, जैसे Poco C61)।</span></a>
+    <div class="facts">Found a problem? Tell us:<br><a href="mailto:rocky6706169@gmail.com?subject=Vihang%20problem">Email</a><a href="https://www.instagram.com/vihangvideoeditor/">Instagram</a><a href="https://www.youtube.com/@VihangVideoEditor">YouTube</a></div>
     <div class="talk">
       <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div><span id="said" lang="hi">“ग्लो इफेक्ट लगाओ”</span><small id="did">Glow effect added</small></div>
@@ -173,13 +180,13 @@ footer a { display: inline-block; padding: 8px 18px 8px 0; overflow-wrap: anywhe
 
 <section class="install" id="install">
   <h2>How to install</h2>
-  <p>The download opens on this page on 31 December.</p>
   <ol>
     <li>Tap Download. If Chrome shows a warning, tap Download anyway.<span lang="hi">Download दबाइए। Chrome चेतावनी दिखाए तो Download anyway दबाइए।</span></li>
     <li>Open the downloaded file, Vihang.apk.<span lang="hi">Download हुई Vihang.apk file खोलिए।</span></li>
     <li>If your phone asks, allow Chrome to install apps, then go back.<span lang="hi">Phone पूछे तो Chrome को app install करने की इजाज़त दीजिए, फिर वापस आइए।</span></li>
     <li>Tap Install, then Open.<span lang="hi">Install दबाइए, फिर Open।</span></li>
   </ol>
+  <a class="other" href="https://github.com/veyronrakesh6706169/vihang-app/releases/latest/download/Vihang-32bit.apk"><b>“App isn’t compatible”? Get this version</b><span lang="hi">Install नहीं हो रहा? यह version लीजिए (32-bit phone, जैसे Poco C61)।</span></a>
 </section>
 
 <section class="ask">
@@ -204,7 +211,7 @@ footer a { display: inline-block; padding: 8px 18px 8px 0; overflow-wrap: anywhe
 
 <section class="last">
   <h2>Make your next video with Vihang</h2>
-  <div class="soon">Launching 31 December</div>
+  <a class="btn" href="https://github.com/veyronrakesh6706169/vihang-app/releases/latest/download/Vihang.apk">Download for Android</a>
 </section>
 </main>
 
